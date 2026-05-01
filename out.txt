@@ -1,0 +1,73 @@
+=================================================================
+  Two-Phase Hierarchical Revenue Forecasting Pipeline
+  Horizon : 2023-01-01 → 2024-07-01
+  Temporal constraint: no look-ahead bias at any stage.
+=================================================================
+
+[1/6] Loading data …
+   Sales loaded : 2012-07-04 → 2022-12-31  (3,833 rows)
+
+[2/6] Running walk-forward cross-validation …
+
+=================================================================
+  CROSS-VALIDATION  (walk-forward, regime-aware, no look-ahead)
+=================================================================
+  Fold [P1=2021]  MAPE=24.16%  MAE=0.76M  RMSE=1.13M  R²=0.5230
+  Fold [P2=2022]  MAPE=37.97%  MAE=1.57M  RMSE=1.99M  R²=-0.1998
+  Fold [P1=2022]  MAPE=24.51%  MAE=0.80M  RMSE=1.13M  R²=0.5471
+
+  → [Phase-1] Avg MAPE=24.33% ±0.18%  Avg R²=0.5350
+  → [Phase-2] Avg MAPE=37.97%  Avg R²=-0.1998
+=================================================================
+
+[3/6] Training final models …
+
+[4/6] Generating daily predictions …
+
+[5/6] Applying hierarchical reconciliation (monthly → daily) …
+
+[6/6] Training COGS model and assembling submission …
+
+=================================================================
+  ✓ Submission written  (548 rows)
+  Date range   : 2023-01-01 → 2024-07-01
+  Revenue mean :   3,761,413.48 VND
+  Revenue min  :     940,471.87 VND
+  Revenue max  : 108,846,563.92 VND
+  COGS mean    :   3,309,725.07 VND
+  Avg margin   : 12.09%
+=================================================================
+
+=================================================================
+  FEATURE IMPORTANCE (daily model — top 30)
+=================================================================
+    l365                               : 2000
+    days_to_tet                        : 1597
+    l1096                              : 1539
+    dom_tme                            : 1473
+    l730                               : 1473
+    l1095                              : 1451
+    dom_norm                           : 1422
+    r30_l730                           : 1252
+    l366                               : 1237
+    l367                               : 1184
+    r30_l365                           : 1178
+    r7_l730                            : 1148
+    mr12_l24                           : 1138
+    l732                               : 1130
+    yoy_d_1y3y_odd                     : 1114
+    r14_l730                           : 1063
+    l731                               : 1029
+    r14_l365                           : 1024
+    yoy_d_2y4y_even                    : 999
+    ml36                               : 952
+    days_until_promo_end               : 950
+    m_slope6                           : 927
+    q_growth                           : 822
+    year                               : 756
+    r3_l730                            : 736
+    r3_l365                            : 693
+    dow_tme                            : 682
+    r7_l365                            : 596
+    mr6_l24                            : 528
+    ml48                               : 524
