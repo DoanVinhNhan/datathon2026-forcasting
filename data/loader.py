@@ -29,17 +29,11 @@ class RawDataset(NamedTuple):
     #: Daily revenue and COGS observations, sorted chronologically.
     sales: pd.DataFrame
 
-    #: Revenue aggregated by customer segment and date.
-    sales_by_segment: pd.DataFrame
-
     #: Promotional campaign schedule with start/end dates.
     promotions: pd.DataFrame
 
     #: Daily web-traffic metrics.
     web_traffic: pd.DataFrame
-
-    #: Monthly inventory levels disaggregated by segment.
-    inventory_segment_monthly: pd.DataFrame
 
 
 # ---------------------------------------------------------------------------
@@ -81,12 +75,10 @@ def load_all(data_dir: Path = DATA_DIR) -> RawDataset:
         "Re-check whether future rows have been included."
     )
 
-    seg = pd.read_csv(data_dir / "sales_by_segment.csv", parse_dates=["Date"])
     promos = pd.read_csv(
         data_dir / "promotions.csv", parse_dates=["start_date", "end_date"]
     )
     web = pd.read_csv(data_dir / "web_traffic.csv", parse_dates=["date"])
-    inv_seg = pd.read_csv(data_dir / "inventory_segment_monthly.csv")
 
     print(
         f"   Sales loaded : {sales['Date'].min().date()} → "
@@ -95,8 +87,6 @@ def load_all(data_dir: Path = DATA_DIR) -> RawDataset:
 
     return RawDataset(
         sales=sales,
-        sales_by_segment=seg,
         promotions=promos,
         web_traffic=web,
-        inventory_segment_monthly=inv_seg,
     )
