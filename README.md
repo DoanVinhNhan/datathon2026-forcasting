@@ -36,7 +36,14 @@ python pipeline/run.py
 
 ## Kiến trúc mô hình
 
-### Quy trình dự báo tầng (Hierarchical)
+### Phân cấp theo tháng và ngày
+
+Mô hình tiếp cận bài toán dự báo bằng phương pháp phân cấp từ trên xuống (Top-down approach):
+- **Cấp độ Tháng (Macro-level)**: Dự báo tổng doanh thu theo từng tháng. Mức độ này giúp mô hình nắm bắt tốt các xu hướng dài hạn (trend), tính mùa vụ (seasonality) và các chu kỳ kinh doanh lớn (ví dụ: chu kỳ 2 năm chẵn/lẻ) mà không bị nhiễu bởi các biến động nhỏ.
+- **Cấp độ Ngày (Micro-level)**: Dự báo doanh thu chi tiết cho từng ngày, tận dụng các đặc trưng vi mô như ngày trong tuần (day of week), các ngày sự kiện, ngày lễ.
+- **Đối chiếu (Reconciliation)**: Kết quả dự báo cấp ngày sau đó sẽ được scale (điều chỉnh tỷ lệ) để tổng doanh thu các ngày trong một tháng khớp hoàn toàn với dự báo tổng tháng tương ứng. Việc này đảm bảo tính nhất quán của mô hình và kết hợp được độ tin cậy của dự báo dài hạn với sự chi tiết của dự báo ngắn hạn.
+
+### Quy trình dự báo
 
 | Giai đoạn | Mục tiêu | Phương pháp |
 |-----|-----------|-------------|
